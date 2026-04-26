@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان ام حنان لتخطي الامتحان</title>
+    <!-- استدعاء خطوط جوجل (Tajawal) لخط عربي جميل ومقروء -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // أزرق داكن
+                        secondary: '#d97706', // ذهبي/برتقالي داكن
+                        accent: '#f3f4f6', // رمادي فاتح
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* خلفية الكتب وتأثير الزجاج (Glassmorphism) من التصميم القديم */
+        body {
+            background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2000&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .overlay {
+            background-color: rgba(15, 23, 42, 0.75);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* تنسيقات مخصصة لأزرار الراديو (الخيارات) */
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .option-label:hover {
+            border-color: #d97706; /* secondary color */
+            background-color: #fffbeb;
+        }
+
+        input[type="radio"]:checked + .option-label {
+            border-color: #1e3a8a; /* primary color */
+            background-color: #eff6ff;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* حالات الإجابة الصحيحة والخاطئة بعد التسليم */
+        .correct-answer .option-label {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            font-weight: 700;
+        }
+
+        .wrong-answer .option-label {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-secondary selection:text-white pb-24">
+
+    <!-- مساحة تغطية داكنة فوق صورة الخلفية -->
+    <div class="overlay py-12 px-4 sm:px-6 lg:px-8 pb-32">
+        
+        <!-- الحاوية الرئيسية -->
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- الهيدر (عنوان الامتحان) -->
+            <header class="text-center mb-12">
+                <div class="inline-block glass-card px-8 py-6 rounded-2xl border-t-4 border-secondary">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-primary mb-2 tracking-tight">امتحان ام حنان لتخطي الامتحان</h1>
+                    <p class="text-lg text-gray-600 font-medium mb-4">مادة إدارة المعرفة - 40 سؤال (ضع دائرة)</p>
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="text-primary font-bold flex items-center justify-center gap-2">
+                            <span>🎓</span> إعداد: <span class="text-secondary">قيس الجازي</span>
+                        </p>
+                        <p class="text-gray-600 font-medium text-sm mt-1">
+                            إشراف: ابراهيم وحمزه
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- حاوية الأسئلة -->
+            <main id="quiz-container" class="space-y-8">
+                <!-- سيتم توليد الأسئلة هنا بواسطة جافاسكربت -->
+            </main>
+
+            <!-- التذييل (الفوتر) -->
+            <footer class="mt-12 mb-8">
+                <div class="glass-card py-5 px-6 rounded-2xl text-center border-b-4 border-primary">
+                    <p class="text-primary font-bold text-lg flex items-center justify-center gap-2">
+                        <span>🎓</span> إعداد: <span class="text-secondary">قيس الجازي</span>
+                    </p>
+                    <p class="text-gray-600 font-medium text-sm mt-1">
+                        إشراف: ابراهيم وحمزه
+                    </p>
+                    <p class="text-xs text-gray-400 mt-3 font-semibold">تمنياتنا لكم بالتوفيق والنجاح في الامتحان 💡</p>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- شريط التسليم السفلي (ثابت) -->
+    <div class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-4 z-50">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div id="result-display" class="text-xl font-bold text-gray-800 hidden">
+                النتيجة: <span id="score" class="text-secondary text-3xl">0</span> / 40
+            </div>
+            <div id="pending-text" class="text-gray-500 font-semibold">
+                أجب على جميع الأسئلة ثم اضغط تسليم
+            </div>
+            <button id="submit-btn" onclick="submitQuiz()" class="bg-primary hover:bg-blue-900 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform transform hover:scale-105 active:scale-95 w-full sm:w-auto text-lg">
+                تسليم الإجابات وإظهار النتيجة
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // بنك الأسئلة (40 سؤال)
+        const quizData = [
+            { q: "من خصائص المعرفة أنها:", options: ["تنضب بالاستخدام", "تتجذر في الأفراد", "غير قابلة للتخزين", "لا تولد أبداً"], a: 1 },
+            { q: "هل تموت المعرفة؟", options: ["نعم بموت الشخص أو إحلال معرفة جديدة", "لا تموت أبدا", "تموت بالاستنساخ", "تموت بالمشاركة"], a: 0 },
+            { q: "التراكمية في المعرفة تعني:", options: ["تجددها بإضافة معارف جديدة للقديمة", "تخزينها في وثائق فقط", "تجريدها من الواقع", "قابليتها للاستنساخ"], a: 0 },
+            { q: "المعرفة تتميز بأنها:", options: ["تعتمد على التخمين والظن", "مبنية على الدقة والوقائع", "غير قابلة للتطبيق", "تستهلك بالاستخدام"], a: 1 },
+            { q: "من أهمية المعرفة أنها تسهم في:", options: ["جمود المنظمة", "مرونة المنظمات باعتماد أشكال تنسيق مرنة", "زيادة التكاليف", "تقليل الإبداع"], a: 1 },
+            { q: "تعتبر المعرفة العنصر الفعال لـ:", options: ["خلق المشاكل", "خلق الميزة التنافسية وإدامتها", "المركزية", "تعقيد الروتين"], a: 1 },
+            { q: "تصنيف Marquardt للمعرفة يشمل (معرفة متى)، وتعني:", options: ["أي نوع من المعرفة مطلوب", "أين نعثر على المعرفة", "متى تكون هناك حاجة لمعرفة معينة", "كيف نتعامل مع ظاهرة"], a: 2 },
+            { q: "في تصنيف Zack، المعرفة التي تضمن بقاء التنافسية وتوفر التميز هي:", options: ["الجوهرية (Core)", "المتقدمة (Advanced)", "الابتكارية (Innovation)", "الضمنية (Tacit)"], a: 1 },
+            { q: "المعرفة التي تمكن المؤسسة من قيادة الصناعة وفقاً لـ Zack هي المعرفة:", options: ["المتقدمة", "الجوهرية", "الابتكارية", "الصريحة"], a: 2 },
+            { q: "صنف Nonaka المعرفة إلى:", options: ["داخلية وخارجية", "ضمنية وصريحة", "متقدمة ومبتكرة", "بشرية وآلية"], a: 1 },
+            { q: "المعرفة الصريحة (Explicit) هي التي:", options: ["يسهل التعبير عنها بالكلمات والأرقام ونقلها", "تقبع في عقول الأفراد فقط", "يصعب توثيقها", "تعتمد كلياً على الحدس"], a: 0 },
+            { q: "المعرفة الضمنية (Tacit) تتميز بأنها:", options: ["رسمية ومهيكلة", "توجد دائماً في قواعد البيانات", "خفية وتعتمد على الخبرة ويصعب نقلها", "سهلة النقل والاستنساخ"], a: 2 },
+            { q: "تحويل المعرفة الضمنية إلى صريحة يتم غالباً عن طريق:", options: ["القراءة السريعة", "الملاحظة والممارسة وتدوينها", "الشراء من الموردين", "التخمين"], a: 1 },
+            { q: "المعرفة الجماعية (في فرق العمل) تعد:", options: ["أقل من المعرفة الفردية", "تعاونية تفوق حصيلة المعرفة الفردية", "غير مفيدة للمنظمة", "مساوية تماماً لمعرفة الفرد"], a: 1 },
+            { q: "مواقع توافر المعرفة تشمل الموظفين والكيانات التنظيمية بالإضافة إلى:", options: ["الأشياء أو المصنعات (الروتين، التقنيات)", "الهواء الطلق", "المنافسين فقط", "الخيال"], a: 0 },
+            { q: "من المصادر الداخلية لاكتساب المعرفة:", options: ["الموردون", "المنافسون", "خبرات الأفراد العاملين ومعتقداتهم", "المؤتمرات الخارجية"], a: 2 },
+            { q: "من المصادر الخارجية للمعرفة:", options: ["ذاكرة الأفراد", "الاقتداء بالمنظمات الأخرى والزبائن", "المذكرات الداخلية", "تقارير العمل اليومي للموظفين"], a: 1 },
+            { q: "إدارة المعرفة هي عملية:", options: ["عشوائية لجمع البيانات", "منظمة للبحث والاختيار والتنظيم والتخزين", "لتقليل العاملين", "لتخزين المعدات المادية"], a: 1 },
+            { q: "الهدف الرئيسي من إدارة المعرفة:", options: ["تعظيم كفاءة رأس المال الفكري والميزة التنافسية", "زيادة التكاليف الإدارية", "تسريح العمال غير الأكفاء", "التخلص من المعلومات القديمة"], a: 0 },
+            { q: "ظهر حقل إدارة المعرفة بقوة نتيجة لإدراك أهمية المعرفة في عصر:", options: ["الزراعة", "الصناعة", "المعلومات (الاقتصاد المعرفي)", "البيروقراطية"], a: 2 },
+            { q: "من مبررات التحول لإدارة المعرفة:", options: ["ثبات أذواق الزبائن", "العولمة وتعاظم دور المعرفة في نجاح المنظمة", "قلة المنافسة العالمية", "بطء التغير التكنولوجي"], a: 1 },
+            { q: "المعلوماتية والمعرفة (رأس المال الفكري) تعتبر حالياً:", options: ["أقل أهمية من الموارد المادية", "مصدر الميزة التنافسية وهي أهم من الأرض ورأس المال التقليدي", "عبئاً على المنظمات الحديثة", "غير مؤثرة في سوق المال"], a: 1 },
+            { q: "تهدف إدارة المعرفة إلى:", options: ["زيادة التكاليف", "التحول للاقتصاد التقليدي", "إنتاج المعرفة، تخزينها، وإعادة استخدامها لتعظيم القيمة", "حصر المعرفة في فرد واحد (المدير)"], a: 2 },
+            { q: "إدارة المعرفة توفر إطار عمل مثالي لـ:", options: ["تعزيز المعرفة التنظيمية ودعم الجهود الابتكارية", "زيادة الهدر المالي", "مقاومة التغيير", "إخفاء المعلومات عن العاملين"], a: 0 },
+            { q: "هرم المعرفة يتدرج من الأسفل للأعلى (من القاعدة للقمة) كالتالي:", options: ["حكمة، معرفة، معلومات، بيانات", "بيانات، معلومات، معرفة، حكمة", "معلومات، بيانات، حكمة، معرفة", "معرفة، حكمة، بيانات، معلومات"], a: 1 },
+            { q: "عناصر خام لا معنى لها بمفردها، هي تعريف لـ:", options: ["المعرفة", "الحكمة", "البيانات (Data)", "المعلومات (Information)"], a: 2 },
+            { q: "البيانات التي تمت معالجتها وتنظيمها لتعطي معنى تسمى:", options: ["حكمة", "بيانات خام", "معلومات", "معرفة ضمنية"], a: 2 },
+            { q: "الوصول إلى مرحلة التمييز والقدرة على الحكم السليم بعد تراكم كبير للمخزون المعرفي يسمى:", options: ["البيانات", "الحكمة (Wisdom)", "التكنولوجيا", "المعلومات الوصفية"], a: 1 },
+            { q: "عملية تحويل المعرفة من (ضمنية إلى ضمنية) عبر التنشئة تسمى بالإنجليزية:", options: ["Socialization", "Externalization", "Combination", "Internalization"], a: 0 },
+            { q: "عملية الأخرجة (Externalization) تعني تحويل المعرفة من:", options: ["صريحة إلى صريحة", "ضمنية إلى صريحة", "صريحة إلى ضمنية", "ضمنية إلى ضمنية"], a: 1 },
+            { q: "تحويل المعرفة (الصريحة إلى صريحة) عبر الوثائق واللغة تسمى:", options: ["التنشئة", "الأخرجة", "التجميع (Combination)", "الأدخلة"], a: 2 },
+            { q: "تحويل المعرفة (الصريحة إلى ضمنية) من خلال الممارسة وتكرار الأداء تسمى:", options: ["التجميع", "الأدخلة (Internalization)", "التنشئة", "الأخرجة"], a: 1 },
+            { q: "عملية تشخيص المعرفة تهدف إلى:", options: ["التخلص من المعرفة", "اكتشاف المعرفة وتحديد الفجوة بين المتوفر والمطلوب", "بيع المعرفة للمنافسين", "إخفاء المعرفة عن الموظفين الجدد"], a: 1 },
+            { q: "توليد المعرفة (Knowledge Creation) يعني:", options: ["خلق أو اكتساب معارف جديدة (شراء، ابتكار، اكتشاف)", "نسيان وتجاهل الماضي", "الاعتماد فقط على آلات التصوير", "توزيع المنتجات في السوق"], a: 0 },
+            { q: "عملية خزن المعرفة تتعلق بـ:", options: ["الاحتفاظ بها في عقول المتقاعدين فقط", "الاحتفاظ، الإدامة، الترميز، وإمكانية الاسترجاع", "التخلص من الأوراق والوثائق القديمة", "منع العاملين من الوصول للبيانات"], a: 1 },
+            { q: "توزيع المعرفة (مشاركة المعرفة) يعني:", options: ["بيعها للمنافسين", "إيصال المعرفة المناسبة للشخص المناسب في الوقت والشكل المناسبين", "الاحتفاظ بها سرا في الخزائن", "حذفها من الحواسيب"], a: 1 },
+            { q: "من أكبر التحديات والعوائق التي تواجه مشاركة المعرفة:", options: ["الرغبة في التطور", "خوف الأفراد من فقدان ميزتهم وقوتهم بمشاركة معرفتهم", "توفر الوقت الكثير", "وجود حوافز مالية ضخمة"], a: 1 },
+            { q: "تطبيق المعرفة هو المرحلة التي:", options: ["يتم فيها استخدام المعرفة لحل مشكلة أو كسب ميزة تنافسية", "يتم فيها حفظ المعرفة في الرفوف", "يتم فيها طباعة الكتب فقط", "يتم فيها تجاهل ما تعلمته المنظمة"], a: 0 },
+            { q: "إحدى خصائص المعرفة أنها غير قابلة للاهتلاك، وتعني:", options: ["أنها تتلف بسرعة وتصدأ", "أن استعمالها وانتقالها للآخرين لا يؤدي لنفاذها أو فقدانها", "أنها تحتاج صيانة دورية كالمعدات", "أنها تفقد قيمتها بمجرد الاستخدام الأول"], a: 1 },
+            { q: "وفقاً لم مبادئ إدارة المعرفة، فإن أنشطة إدارة المعرفة تعتبر:", options: ["رخيصة ومجانية تماماً", "مرحلة منتهية ولها وقت محدد كنهاية المشروع", "مستمرة ولا نهايات لها وتتداخل مع العملية الإدارية", "سهلة التطبيق بدون الحاجة لتكنولوجيا أو ثقافة"], a: 2 }
+        ];
+
+        const container = document.getElementById('quiz-container');
+
+        // دالة توليد الأسئلة في الصفحة
+        function renderQuiz() {
+            quizData.forEach((item, index) => {
+                const qNum = index + 1;
+                
+                // إنشاء حاوية السؤال (بنفس تصميم glass-card القديم)
+                const qDiv = document.createElement('div');
+                qDiv.className = 'glass-card p-6 md:p-8 rounded-2xl relative';
+                qDiv.id = `question-${index}`;
+
+                // رقم السؤال
+                const numberBadge = document.createElement('div');
+                numberBadge.className = 'absolute -top-4 -right-4 w-10 h-10 bg-secondary text-white flex items-center justify-center rounded-full font-bold shadow-md border-4 border-white';
+                numberBadge.innerText = qNum;
+                qDiv.appendChild(numberBadge);
+
+                // نص السؤال
+                const qText = document.createElement('h3');
+                qText.className = 'text-xl font-bold text-primary mb-5 leading-relaxed mt-2';
+                qText.innerText = item.q;
+                qDiv.appendChild(qText);
+
+                // حاوية الخيارات
+                const optionsGrid = document.createElement('div');
+                optionsGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+
+                item.options.forEach((optText, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = 'relative cursor-pointer';
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q${index}`;
+                    radio.value = optIndex;
+                    
+                    const span = document.createElement('span');
+                    span.className = 'option-label shadow-sm text-gray-700 font-medium';
+                    span.innerText = optText;
+
+                    label.appendChild(radio);
+                    label.appendChild(span);
+                    optionsGrid.appendChild(label);
+                });
+
+                qDiv.appendChild(optionsGrid);
+                container.appendChild(qDiv);
+            });
+        }
+
+        // دالة حساب النتيجة والتصحيح
+        function submitQuiz() {
+            let score = 0;
+            let allAnswered = true;
+
+            // التحقق وحساب النتيجة
+            quizData.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const qDiv = document.getElementById(`question-${index}`);
+                const labels = qDiv.querySelectorAll('label');
+
+                // تنظيف الكلاسات السابقة في حال ضغط المستخدم التسليم مرتين
+                labels.forEach(l => {
+                    l.classList.remove('correct-answer', 'wrong-answer');
+                });
+
+                if (selected) {
+                    const selectedVal = parseInt(selected.value);
+                    if (selectedVal === item.a) {
+                        score++;
+                        labels[selectedVal].classList.add('correct-answer');
+                    } else {
+                        labels[selectedVal].classList.add('wrong-answer');
+                        labels[item.a].classList.add('correct-answer');
+                    }
+                } else {
+                    allAnswered = false;
+                    // تظليل الإجابة الصحيحة حتى لو لم يجب
+                    labels[item.a].classList.add('correct-answer');
+                }
+            });
+
+            // عرض النتيجة
+            document.getElementById('score').innerText = score;
+            document.getElementById('result-display').classList.remove('hidden');
+            document.getElementById('pending-text').classList.add('hidden');
+
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = "إعادة الامتحان";
+            btn.classList.replace('bg-primary', 'bg-gray-800');
+            btn.classList.replace('hover:bg-blue-900', 'hover:bg-gray-900');
+            btn.onclick = () => location.reload();
+
+            // رسالة تنبيه إذا لم يتم الإجابة على كل الأسئلة
+            if(!allAnswered) {
+                alert(`تم التسليم! أحرزت ${score} من 40. (يوجد أسئلة لم تقم بالإجابة عليها).`);
+            }
+
+            // التمرير للأعلى لرؤية النتيجة والأخطاء
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تشغيل دالة بناء الأسئلة عند تحميل الصفحة
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
